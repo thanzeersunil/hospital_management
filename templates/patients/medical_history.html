@@ -1,0 +1,105 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="#" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Clinic</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'patients:patient_dashboard' %}">Home</a></li>
+            <li><a href="{% url 'patients:about' %}">About</a></li>
+            <li><a href="{% url 'patients:departments' %}">Departments</a></li>
+            <li><a href="{% url 'patients:services' %}">Services</a></li>
+            <li><a href="{% url 'patients:list_all_doctors' %}">Doctors</a></li>
+            <li><a href="{% url 'patients:contact' %}">Contact</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+
+    </div><!-- End Page Title -->
+    
+<!-- Medical History Section -->
+<section class="appointmnet section">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="booking-wrapper">
+
+          <div class="booking-header text-center">
+            <h2>Medical History</h2>
+            <p class="text-muted">View your past diagnoses and prescriptions</p>
+          </div>
+
+          <div class="appointment-form">
+
+            {% if records %}
+              {% for r in records %}
+                <div class="card mb-3 shadow-sm">
+                  <div class="card-body">
+
+                    <h5 class="card-title">
+                      Dr. {{ r.doctor.user.get_full_name }}
+                    </h5>
+
+                    <p class="mb-1">
+                      <strong>Date:</strong> {{ r.created_at|date:"d M Y" }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                      <strong>Diagnosis:</strong><br>
+                      {{ r.diagnosis }}
+                    </p>
+
+                    <p>
+                      <strong>Prescription:</strong><br>
+                      {{ r.prescription }}
+                    </p>
+
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="alert alert-info text-center">
+                No medical records found.
+              </div>
+            {% endif %}
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="#" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Clinic</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'patients:patient_dashboard' %}">Home</a></li>
+            <li><a href="{% url 'patients:about' %}">About</a></li>
+            <li><a href="{% url 'patients:departments' %}">Departments</a></li>
+            <li><a href="{% url 'patients:services' %}">Services</a></li>
+            <li><a href="{% url 'patients:list_all_doctors' %}">Doctors</a></li>
+            <li><a href="{% url 'patients:contact' %}">Contact</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+
+    </div><!-- End Page Title -->
+
+    <section class="doctors section">
+  <div class="container">
+
+    <div class="section-title text-center mb-5">
+      <h2>Our Doctors</h2>
+      <p>Choose a doctor and book your appointment easily</p>
+    </div>
+
+    <div class="row">
+
+      {% for d in doctors %}
+      <div class="col-lg-3 col-md-6 mb-4"
+           data-aos="fade-up"
+           data-aos-delay="{{ forloop.counter|add:1 }}00">
+
+        <div class="doctor-card h-100">
+
+          <div class="doctor-content text-center p-3">
+
+            <h4>
+              Dr. {{ d.user.get_full_name|default:d.user.username }}
+            </h4>
+
+            <span class="specialty d-block mb-2">
+              {{ d.department.name }}
+            </span>
+
+            <div class="doctor-meta mb-3">
+              {% if d.phone %}
+              <small class="text-muted">
+                📞 {{ d.phone }}
+              </small>
+              {% endif %}
+            </div>
+
+            <a href="{% url 'appointments:book_appointment' %}?doctor={{ d.id }}"
+               class="btn btn-primary btn-sm">
+              Book Appointment
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">No doctors available at the moment.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

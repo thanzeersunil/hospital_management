@@ -1,0 +1,38 @@
+{% extends 'doctors/base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+  <h3 class="mb-4 text-center">Patient Medical History</h3>
+    <h4 class="mb-1">
+      Patient: {{ patient.user.get_full_name }}
+    </h4>
+  {% if records %}
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+          <th>Doctor</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.created_at|date:"d-m-Y" }}</td>
+          <td>{{ r.diagnosis }}</td>
+          <td>{{ r.prescription }}</td>
+          <td>Dr. {{ r.doctor.user.get_full_name }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-center text-muted">No medical records available.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

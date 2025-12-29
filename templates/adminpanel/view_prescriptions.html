@@ -1,0 +1,50 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <h3 class="mb-4">Prescriptions Pending Billing</h3>
+
+  {% if records %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center">
+
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Prescription</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for r in records %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ r.patient.user.get_full_name }}</td>
+        <td>Dr. {{ r.doctor.user.get_full_name }}</td>
+        <td>{{ r.created_at|date:"d-m-Y" }}</td>
+        <td>{{ r.prescription|truncatechars:50 }}</td>
+        <td>
+          <a href="{% url 'adminpanel:add_bill' r.id %}"
+             class="btn btn-primary btn-sm">
+            Create Bill
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted">No prescriptions pending billing.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

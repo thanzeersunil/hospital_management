@@ -1,0 +1,138 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="#" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Clinic</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'patients:patient_dashboard' %}">Home</a></li>
+            <li><a href="{% url 'patients:about' %}">About</a></li>
+            <li><a href="{% url 'patients:departments' %}">Departments</a></li>
+            <li><a href="{% url 'patients:services' %}">Services</a></li>
+            <li><a href="{% url 'patients:list_all_doctors' %}">Doctors</a></li>
+            <li><a href="{% url 'patients:contact' %}">Contact</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1 class="heading-title">Health Resources</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- End Page Title -->
+
+
+          <!-- Services Section -->
+    <section id="services" class="services section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4 justify-content-center">
+
+      <!-- WHO -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-item h-100 text-center">
+
+          <div class="service-image">
+            <img src="{% static 'assets/img/health/who.jpg' %}" 
+                 alt="WHO" class="img-fluid">
+            <div class="service-overlay">
+              <i class="fas fa-globe"></i>
+            </div>
+          </div>
+
+          <div class="service-content">
+            <h3>WHO</h3>
+            <p>Global health guidance, disease prevention, and health policies.</p>
+            <a href="https://www.who.int" target="_blank" class="service-btn">
+              <span>Visit</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CDC -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-item h-100 text-center">
+
+          <div class="service-image">
+            <img src="{% static 'assets/img/health/cdc.jpg' %}" 
+                 alt="CDC" class="img-fluid">
+            <div class="service-overlay">
+              <i class="fas fa-shield-virus"></i>
+            </div>
+          </div>
+
+          <div class="service-content">
+            <h3>CDC</h3>
+            <p>Trusted source for disease control, vaccines, and safety.</p>
+            <a href="https://www.cdc.gov" target="_blank" class="service-btn">
+              <span>Visit</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mayo Clinic -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-item h-100 text-center">
+
+          <div class="service-image">
+            <img src="{% static 'assets/img/health/mayo.jpg' %}" 
+                 alt="Mayo Clinic" class="img-fluid">
+            <div class="service-overlay">
+              <i class="fas fa-hospital-user"></i>
+            </div>
+          </div>
+
+          <div class="service-content">
+            <h3>Mayo Clinic</h3>
+            <p>Expert medical information on diagnosis and treatments.</p>
+            <a href="https://www.mayoclinic.org" target="_blank" class="service-btn">
+              <span>Visit</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

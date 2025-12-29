@@ -1,0 +1,49 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <h3 class="mb-4">Departments</h3>
+  <a href="{% url 'adminpanel:add_department' %}" class="btn btn-secondary">
+  Add Department
+  </a><br><br>
+
+  {% if departments %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center align-middle">
+
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Department Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+        <tbody>
+    {% for d in departments %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ d.name }}</td>
+        <td>
+        <a href="{% url 'adminpanel:delete_department' d.id %}"
+            class="btn btn-danger btn-sm"
+            onclick="return confirm('Delete this department?')">
+            Delete
+        </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted">No departments found.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

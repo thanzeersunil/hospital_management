@@ -1,0 +1,120 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+
+<div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="#" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Clinic</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'patients:patient_dashboard' %}">Home</a></li>
+            <li><a href="{% url 'patients:about' %}">About</a></li>
+            <li><a href="{% url 'patients:departments' %}">Departments</a></li>
+            <li><a href="{% url 'patients:services' %}">Services</a></li>
+            <li><a href="{% url 'patients:list_all_doctors' %}">Doctors</a></li>
+            <li><a href="{% url 'patients:contact' %}">Contact</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <div class="page-title">
+      <br>
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1 class="heading-title">My Appointments</h1>
+            </div>
+          </div>
+
+
+<div class="container mt-5">
+
+  {% if appointments %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time Slot</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+
+          <td>
+            Dr. {{ a.doctor.user.get_full_name }}
+          </td>
+
+          <td>
+            {{ a.appointment_date }}
+          </td>
+
+          <td>
+            {{ a.get_time_slot_display }}
+          </td>
+
+          <td>
+            {% if a.status == "BOOKED" %}
+              <span class="badge bg-warning text-dark">Booked</span>
+            {% elif a.status == "CANCELLED" %}
+              <span class="badge bg-danger">Cancelled</span>
+            {% else %}
+              <span class="badge bg-success">Completed</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if a.status == "BOOKED" %}
+              <a href="{% url 'appointments:reschedule_appointment' a.id %}"
+                 class="btn btn-warning btn-sm mb-1">
+                Reschedule
+              </a>
+
+              <a href="{% url 'appointments:cancel_appointment' a.id %}"
+                 class="btn btn-danger btn-sm mb-1"
+                 onclick="return confirm('Cancel this appointment?')">
+                Cancel
+              </a>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-center text-muted">No appointments found.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

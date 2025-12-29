@@ -1,0 +1,98 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">Patients & Doctor Reports</h3>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle">
+
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Patient</th>
+        <th>Doctor Report</th>
+        <th>Prescription</th>
+        <th>Billing</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for item in patient_data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+
+        <!-- Patient -->
+        <td>
+          {{ item.patient.user.get_full_name }}
+        </td>
+
+        <!-- Doctor Report -->
+        <td>
+          {% if item.record %}
+            {{ item.record.diagnosis }}
+            <br>
+            <small class="text-muted">
+              By Dr. {{ item.record.doctor.user.get_full_name }}
+            </small>
+          {% else %}
+            <em>No report yet</em>
+          {% endif %}
+        </td>
+
+        <!-- Prescription -->
+        <td>
+          {% if item.record %}
+            {{ item.record.prescription }}
+          {% else %}
+            —
+          {% endif %}
+        </td>
+
+        <!-- Billing Logic -->
+        <td>
+
+          {% if item.record %}
+
+            {% if item.bill %}
+
+              {% if item.bill.status == "PAID" %}
+                <span class="badge bg-success">
+                  Paid
+                </span>
+              {% else %}
+                <a href="{% url 'adminpanel:add_bill' item.record.id %}"
+                   class="btn btn-sm btn-warning">
+                  Update Bill
+                </a>
+              {% endif %}
+
+            {% else %}
+              <a href="{% url 'adminpanel:add_bill' item.record.id %}"
+                 class="btn btn-sm btn-primary">
+                Add Bill
+              </a>
+            {% endif %}
+
+          {% else %}
+            <span class="text-muted">
+              Waiting for doctor
+            </span>
+          {% endif %}
+
+        </td>
+
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="text-center text-muted">
+          No patients found.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+</div>
+
+{% endblock %}

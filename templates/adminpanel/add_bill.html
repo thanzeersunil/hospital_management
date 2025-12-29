@@ -1,0 +1,71 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <h3 class="mb-4">Create / Finalize Bill</h3>
+
+  <!-- Patient & Doctor Info -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <p class="mb-1">
+        <strong>Patient:</strong>
+        {{ record.patient.user.get_full_name }}
+      </p>
+      <p class="mb-1">
+        <strong>Doctor:</strong>
+        Dr. {{ record.doctor.user.get_full_name }}
+      </p>
+      <p class="mb-0">
+        <strong>Prescription Date:</strong>
+        {{ record.created_at|date:"d-m-Y" }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Prescription -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Prescription</h5>
+      <p class="card-text">
+        {{ record.prescription|linebreaks }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Billing Form -->
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Billing Details</h5>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Bill Amount (₹)</label>
+          <input type="number"
+                 name="amount"
+                 class="form-control"
+                 step="0.01"
+                 min="0"
+                 value="{{ bill.amount|default_if_none:'' }}"
+                 required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Finalize Bill
+        </button>
+
+        <a href="{% url 'adminpanel:view_prescriptions' %}"
+           class="btn btn-secondary ms-2">
+          Cancel
+        </a>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

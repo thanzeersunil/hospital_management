@@ -1,0 +1,100 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4 text-center">Welcome Admin</h3>
+
+<!-- Row 1 -->
+<div class="row mb-4">
+  <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">View Doctors</h5>
+        <p class="card-text">
+          Manage doctors, view details, update and remove doctor accounts.
+        </p>
+        <a href="{% url 'doctors:view_doctors' %}" class="btn btn-primary">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">View Patients</h5>
+        <p class="card-text">
+          View patient details, doctor reports, prescriptions and billing.
+        </p>
+        <a href="{% url 'adminpanel:view_patients' %}" class="btn btn-primary">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2 -->
+<div class="row mb-4">
+  <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">View Bills</h5>
+        <p class="card-text">
+          Monitor billing status, pending payments and completed payments.
+        </p>
+        <a href="{% url 'adminpanel:view_bills' %}" class="btn btn-primary">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">View Departments</h5>
+        <p class="card-text">
+          Manage hospital departments and medical specializations.
+        </p>
+        <a href="{% url 'adminpanel:view_departments' %}" class="btn btn-primary">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3 -->
+<div class="row">
+  <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">View Prescriptions</h5>
+        <p class="card-text">
+          Review doctor prescriptions and generate patient bills.
+        </p>
+        <a href="{% url 'adminpanel:view_prescriptions' %}" class="btn btn-primary">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">Django Admin</h5>
+        <p class="card-text">
+          Access Django’s built-in admin panel for advanced management.
+        </p>
+        <a href="/admin/" class="btn btn-dark">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

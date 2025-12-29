@@ -1,0 +1,61 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<h3>Add Doctor</h3>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+  {% csrf_token %}
+
+  <!-- First Name -->
+  <div class="mb-3">
+    <label class="form-label">First Name</label>
+    <input type="text" name="first_name" class="form-control" required>
+  </div>
+
+  <!-- Last Name -->
+  <div class="mb-3">
+    <label class="form-label">Last Name</label>
+    <input type="text" name="last_name" class="form-control" required>
+  </div>
+
+  <!-- Username -->
+  <div class="mb-3">
+    <label class="form-label">Username</label>
+    <input type="text" name="username" class="form-control" required>
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+
+  <!-- Phone -->
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input type="text" name="phone" class="form-control" required>
+  </div>
+
+  <!-- Department -->
+  <div class="mb-3">
+    <label class="form-label">Department</label>
+    <select name="department" class="form-control" required>
+      <option value="">Select Department</option>
+      {% for d in departments %}
+        <option value="{{ d.id }}">{{ d.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    Add Doctor
+  </button>
+
+</form>
+
+{% endblock %}

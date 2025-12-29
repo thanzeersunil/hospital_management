@@ -1,0 +1,54 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+
+<h3>Update Doctor</h3>
+
+
+<form method="POST">
+  {% csrf_token %}
+
+  <!-- First Name -->
+  <div class="mb-3">
+    <label>First Name</label>
+    <input type="text" name="first_name"
+           class="form-control"
+           value="{{ doctor.user.first_name }}" required>
+  </div>
+
+  <!-- Last Name -->
+  <div class="mb-3">
+    <label>Last Name</label>
+    <input type="text" name="last_name"
+           class="form-control"
+           value="{{ doctor.user.last_name }}" required>
+  </div>
+
+  <!-- Phone -->
+  <div class="mb-3">
+    <label>Phone</label>
+    <input type="text" name="phone"
+           class="form-control"
+           value="{{ doctor.phone }}" required>
+  </div>
+
+  <!-- Department -->
+  <div class="mb-3">
+    <label>Department</label>
+    <select name="department" class="form-control">
+      {% for d in departments %}
+        <option value="{{ d.id }}"
+          {% if doctor.department.id == d.id %}selected{% endif %}>
+          {{ d.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button class="btn btn-success">
+    Update Doctor
+  </button>
+
+</form>
+
+{% endblock %}

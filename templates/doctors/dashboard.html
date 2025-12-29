@@ -1,0 +1,62 @@
+{% extends 'doctors/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <!-- Welcome -->
+  <div class="text-center mb-4">
+    <h3 class="fw-semibold">
+      Welcome Dr. {{ request.user.get_full_name }}
+    </h3>
+    <p class="text-muted">
+      Manage your appointments and prescriptions from here
+    </p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+
+    <!-- View Appointments -->
+    <div class="col-md-5">
+      <div class="card shadow-sm h-100 border-0 dashboard-card" style="">
+        <div class="card-body text-center p-4">
+          <div class="mb-3 text-primary">
+            <i class="bi bi-calendar-check fs-1"></i>
+          </div>
+          <h5 class="card-title mb-2">View Appointments</h5>
+          <p class="card-text text-muted">
+            View scheduled appointments, appointment status, and patient medical history.
+          </p>
+          <a href="{% url 'doctors:doctor_appointments' %}"
+             class="btn btn-primary px-4">
+            Open
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Prescription -->
+    <div class="col-md-5">
+      <div class="card shadow-sm h-100 border-0 dashboard-card">
+        <div class="card-body text-center p-4">
+          <div class="mb-3 text-success">
+            <i class="bi bi-file-medical fs-1"></i>
+          </div>
+          <h5 class="card-title mb-2">Add Prescription</h5>
+          <p class="card-text text-muted">
+            Add diagnosis and prescribe medicines electronically for patients.
+          </p>
+          <a href="{% url 'appointments:add_medical_record' %}"
+             class="btn btn-success px-4">
+            Add Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+

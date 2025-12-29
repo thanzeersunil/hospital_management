@@ -1,0 +1,91 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="#" class="logo d-flex align-items-center">
+          <!-- Uncomment the line below if you also wish to use an image logo -->
+          <!-- <img src="assets/img/logo.webp" alt=""> -->
+          <h1 class="sitename">Clinic</h1>
+        </a>
+
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+
+    </div><!-- End Page Title -->
+
+<!-- Login Section -->
+<section class="appointmnet section">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="booking-wrapper">
+
+          <div class="booking-header text-center">
+            <h2>Login</h2>
+          </div>
+
+          <div class="appointment-form">
+
+            {% if error %}
+              <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <input type="text" name="username"
+                       class="form-control"
+                       placeholder="Username" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="password" name="password"
+                       class="form-control"
+                       placeholder="Password" required>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                  Login
+                </button>
+              </div>
+            </form>
+
+            <p class="text-center mt-3">
+              Don’t have an account?
+              <a href="{% url 'patients:patient_register' %}">
+                Register as Patient
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
